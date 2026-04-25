@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="description" content="Évasion Littéraire - Plateforme d'écriture et de lecture collaborative">
+    <title>Évasion Littéraire | Partage d'histoires</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+<!-- JavaScript -->
+    <script src="script.js"></script>
+<!-- Navigation -->
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <i class="fas fa-feather-alt"></i>
+            <span>Évasion Littéraire</span>
+        </div>
+        <div class="nav-links">
+            <a href="#accueil" class="nav-link active" data-section="accueil">Accueil</a>
+            <a href="#ecrire" class="nav-link" data-section="ecrire">Écrire</a>
+            <a href="#bibliotheque" class="nav-link" data-section="bibliotheque">Bibliothèque</a>
+            <a href="#profil" class="nav-link" data-section="profil">Profil</a>
+        </div>
+        <div class="nav-actions">
+            <button class="btn-icon" id="themeToggle">
+                <i class="fas fa-moon"></i>
+            </button>
+            <button class="btn-primary-small" id="loginBtn">
+                <i class="fas fa-user"></i> Connexion
+            </button>
+        </div>
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+        </button>
+    </div>
+</nav>
+
+<!-- Section Accueil -->
+<section id="accueil" class="section active-section">
+    <div class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-star"></i> Plateforme d'écriture collaborative
+            </div>
+            <h1 class="hero-title">Libérez votre <span class="gradient-text">imagination</span></h1>
+            <p class="hero-subtitle">Rejoignez une communauté passionnée d'écrivains et de lecteurs. Partagez vos histoires, découvrez des univers uniques et laissez-vous inspirer.</p>
+            <div class="hero-buttons">
+                <button class="btn-primary" id="heroStartWriting">
+                    <i class="fas fa-pen-fancy"></i> Commencer à écrire
+                </button>
+                <button class="btn-secondary" id="heroExplore">
+                    <i class="fas fa-book-open"></i> Explorer la bibliothèque
+                </button>
+            </div>
+        </div>
+        <div class="hero-stats">
+            <div class="stat">
+                <div class="stat-number" data-target="1250">0</div>
+                <div class="stat-label">Histoires publiées</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number" data-target="8450">0</div>
+                <div class="stat-label">Lecteurs actifs</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number" data-target="320">0</div>
+                <div class="stat-label">Auteurs</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="features">
+        <h2 class="section-title">Pourquoi nous rejoindre ?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-feather"></i></div>
+                <h3>Écriture intuitive</h3>
+                <p>Un éditeur simple et puissant pour capturer vos idées instantanément.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-users"></i></div>
+                <h3>Communauté active</h3>
+                <p>Recevez des retours constructifs et interagissez avec d'autres passionnés.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+                <h3>Visibilité</h3>
+                <p>Faites connaître vos écrits et gagnez en reconnaissance.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Section Écrire -->
+<section id="ecrire" class="section">
+    <div class="write-container">
+        <div class="write-header">
+            <h2 class="section-title"><i class="fas fa-pen-fancy"></i> Créer une nouvelle histoire</h2>
+            <p class="section-subtitle">Partagez votre créativité avec le monde entier</p>
+        </div>
+        
+        <div class="write-form">
+            <div class="form-group">
+                <label for="storyTitle"><i class="fas fa-heading"></i> Titre de votre histoire</label>
+                <input type="text" id="storyTitle" placeholder="Donnez un titre captivant à votre récit..." maxlength="100">
+                <span class="char-counter"><span id="titleCount">0</span>/100</span>
+            </div>
+            
+            <div class="form-group">
+                <label for="storyGenre"><i class="fas fa-tag"></i> Genre littéraire</label>
+                <select id="storyGenre">
+                    <option value="">Sélectionnez un genre</option>
+                    <option value="fantasy">Fantasy</option>
+                    <option value="science-fiction">Science-Fiction</option>
+                    <option value="romance">Romance</option>
+                    <option value="mystere">Mystère / Thriller</option>
+                    <option value="aventure">Aventure</option>
+                    <option value="drame">Drame</option>
+                    <option value="poesie">Poésie</option>
+                    <option value="autre">Autre</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="storyContent"><i class="fas fa-align-left"></i> Votre histoire</label>
+                <textarea id="storyContent" placeholder="Commencez à écrire votre histoire ici... Laissez libre cours à votre imagination ✨" maxlength="10000"></textarea>
+                <span class="char-counter"><span id="contentCount">0</span>/10000</span>
+            </div>
+            
+            <div class="write-actions">
+                <button class="btn-primary" id="publishStoryBtn">
+                    <i class="fas fa-cloud-upload-alt"></i> Publier mon histoire
+                </button>
+                <button class="btn-secondary" id="clearFormBtn">
+                    <i class="fas fa-eraser"></i> Effacer
+                </button>
+            </div>
+            <div id="publishMessage" class="message-toast"></div>
+        </div>
+    </div>
+</section>
+
+<!-- Section Bibliothèque -->
+<section id="bibliotheque" class="section">
+    <div class="library-container">
+        <div class="library-header">
+            <h2 class="section-title"><i class="fas fa-book"></i> Bibliothèque communautaire</h2>
+            <p class="section-subtitle">Découvrez les dernières histoires partagées</p>
+        </div>
+        
+        <div class="library-filters">
+            <button class="filter-btn active" data-filter="all">Toutes</button>
+            <button class="filter-btn" data-filter="fantasy">Fantasy</button>
+            <button class="filter-btn" data-filter="science-fiction">SF</button>
+            <button class="filter-btn" data-filter="romance">Romance</button>
+            <button class="filter-btn" data-filter="mystere">Mystère</button>
+        </div>
+        
+        <div id="booksContainer" class="books-grid">
+            <div class="loading-spinner">
+                <i class="fas fa-spinner fa-pulse"></i> Chargement des histoires...
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Section Profil -->
+<section id="profil" class="section">
+    <div class="profile-container">
+        <div class="profile-card">
+            <div class="profile-avatar">
+                <i class="fas fa-user-circle"></i>
+            </div>
+            <div class="profile-info" id="profileInfo">
+                <h3>Invité</h3>
+                <p>Connectez-vous pour accéder à votre espace personnel</p>
+                <button class="btn-primary" id="profileLoginBtn">
+                    <i class="fas fa-sign-in-alt"></i> Se connecter
+                </button>
+            </div>
+        </div>
+        
+        <div class="profile-stats">
+            <div class="stat-card">
+                <i class="fas fa-pen-nib"></i>
+                <div class="stat-value" id="userStoriesCount">0</div>
+                <div class="stat-label">Mes histoires</div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-heart"></i>
+                <div class="stat-value" id="userLikesCount">0</div>
+                <div class="stat-label">J'aime reçus</div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-eye"></i>
+                <div class="stat-value" id="userViewsCount">0</div>
+                <div class="stat-label">Vues totales</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Modal Lecture -->
+<div id="readingModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="modalTitle"></h3>
+            <button class="modal-close">&times;</button>
+        </div>
+        <div class="modal-body" id="modalContent"></div>
+        <div class="modal-footer">
+            <button class="btn-secondary modal-close-btn">Fermer</button>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="footer-content">
+        <div class="footer-section">
+            <h4><i class="fas fa-feather-alt"></i> Évasion Littéraire</h4>
+            <p>Où les mots prennent vie</p>
+        </div>
+        <div class="footer-section">
+            <h4>Liens rapides</h4>
+            <a href="#accueil">Accueil</a>
+            <a href="#ecrire">Écrire</a>
+            <a href="#bibliotheque">Bibliothèque</a>
+        </div>
+        <div class="footer-section">
+            <h4>Suivez-nous</h4>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 Évasion Littéraire - Tous droits réservés</p>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
